@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>《真愛挑日子》導戲準備工具箱 | One Day Director's Kit</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    
+    <!-- 視覺設計：採用暖調懷舊風格，字體使用思源宋體與思源黑體，營造電影感。 -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap');
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #fdfbf7; 
+            color: #2c2c2c;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .serif-font {
+            font-family: 'Noto Serif TC', serif;
+        }
+
+        .tab-active {
+            border-bottom: 3px solid #4b5563;
+            color: #1f2937;
+            font-weight: 700;
+        }
+
+        .tab-inactive {
+            color: #9ca3af;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .tab-inactive:hover {
+            color: #4b5563;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: auto;
+            height: 40vh;
+            max-height: 380px;
+        }
+
+        /* 自訂年份滑桿樣式 */
+        input[type=range] {
+            -webkit-appearance: none; 
+            width: 100%; 
+            background: transparent; 
+        }
+        
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 26px;
+            width: 26px;
+            border-radius: 50%;
+            background: #4b5563;
+            cursor: pointer;
+            margin-top: -11px; 
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            background: #d1d5db;
+            border-radius: 2px;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- 頁首導覽 -->
+    <header class="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-gray-100">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div>
+                <h1 class="text-2xl font-bold text-gray-800 tracking-tight">ONE DAY <span class="text-gray-400 font-light text-sm ml-2">真愛挑日子</span></h1>
+                <p class="text-[10px] text-gray-400 uppercase tracking-widest mt-1 font-bold">導演工作坊專用準備手冊</p>
+            </div>
+            <nav class="hidden md:flex space-x-8 text-sm font-medium text-gray-500">
+                <a href="#timeline-section" class="hover:text-gray-900 transition">故事時光機</a>
+                <a href="#character-section" class="hover:text-gray-900 transition">人物解析</a>
+                <a href="#analysis-section" class="hover:text-gray-900 transition">情感曲線</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        
+        <!-- 標題區 -->
+        <section class="max-w-4xl mx-auto px-6 py-16 text-center">
+            <div class="inline-block px-3 py-1 bg-gray-100 text-gray-500 text-[10px] font-bold tracking-widest rounded-full mb-6 uppercase">Director's Prep Kit</div>
+            <h2 class="serif-font text-3xl md:text-5xl text-gray-800 mb-6 leading-tight">
+                「無論明天發生什麼，<br>我們至少擁有今天。」
+            </h2>
+            <p class="text-gray-500 max-w-2xl mx-auto leading-relaxed text-sm md:text-base">
+                這份互動工具箱專為導戲排練設計。透過 20 年的時間軸梳理與心理動機分析，協助導演精準引導演員，在每一場戲中捕捉角色之間最幽微的情感張力。
+            </p>
+        </section>
+
+        <hr class="border-gray-100 max-w-6xl mx-auto">
+
+        <!-- 1. 故事時光機 (Timeline) -->
+        <section id="timeline-section" class="max-w-6xl mx-auto px-6 py-20">
+            <div class="mb-10 text-center md:text-left">
+                <span class="text-xs font-bold text-gray-300 uppercase tracking-widest border-b-2 border-gray-200 pb-1">Part 1: 故事大綱</span>
+                <h3 class="serif-font text-3xl text-gray-800 mt-4">7月15日的回憶錄</h3>
+                <p class="text-sm text-gray-400 mt-2">拖動年份滑桿，查看各階段的劇情節奏 (Beats) 與導演指導重點。</p>
+            </div>
+
+            <div class="bg-white p-8 md:p-12 rounded-3xl shadow-xl shadow-gray-200/50 border border-gray-50">
+                <!-- 滑桿 -->
+                <div class="relative mb-14 pt-4">
+                    <input type="range" id="yearSlider" min="0" max="6" value="0" step="1">
+                    <div class="flex justify-between text-[11px] text-gray-400 mt-4 font-mono font-bold">
+                        <span>1988</span><span>1992</span><span>1994</span><span>1996</span><span>2000</span><span>2004</span><span>2011</span>
+                    </div>
+                </div>
+
+                <!-- 動態內容 -->
+                <div id="timelineContent" class="grid grid-cols-1 md:grid-cols-12 gap-10 fade-in">
+                    <div class="md:col-span-3 border-l-4 border-gray-800 pl-6 flex flex-col justify-center">
+                        <h4 id="displayYear" class="text-6xl font-bold text-gray-800 serif-font">1988</h4>
+                        <p id="displayLocation" class="text-gray-400 uppercase tracking-widest mt-2 text-xs font-bold">愛丁堡, 蘇格蘭</p>
+                        <div class="mt-6 inline-block w-fit px-4 py-1 bg-gray-100 text-gray-600 text-[10px] rounded-full font-bold uppercase tracking-wider" id="displayStage">初識</div>
+                    </div>
+
+                    <div class="md:col-span-6 flex flex-col justify-center">
+                        <h5 class="text-xs font-bold text-gray-400 uppercase mb-3 tracking-widest">劇情重點 (Beat Summary)</h5>
+                        <p id="displayPlot" class="text-gray-600 leading-relaxed text-base md:text-lg">
+                            畢業典禮當晚。Emma 和 Dexter 第一次共度夜晚卻未發生關係。兩人決定維持友誼，約定每年 7 月 15 日都要保持聯繫。
+                        </p>
+                    </div>
+
+                    <div class="md:col-span-3 bg-gray-50/50 p-6 rounded-2xl border border-gray-100">
+                        <div class="flex items-center mb-4">
+                            <span class="text-2xl mr-3">🎬</span>
+                            <h5 class="font-bold text-gray-800 text-xs tracking-wider">導戲筆記</h5>
+                        </div>
+                        <p id="displayNote" class="text-xs text-gray-500 italic leading-loose">
+                            強調「試探性」。Emma 用諷刺掩飾自卑，Dexter 用輕佻掩飾迷惘。捕捉那種「友達以上」的獨特張力。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 角色小傳 (Character Tabs) -->
+        <section id="character-section" class="bg-white py-24 border-y border-gray-50">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="mb-12 flex flex-col md:flex-row justify-between items-end">
+                    <div class="text-center md:text-left mb-6 md:mb-0">
+                        <span class="text-xs font-bold text-gray-300 uppercase tracking-widest border-b-2 border-gray-200 pb-1">Part 2: 人物小傳</span>
+                        <h3 class="serif-font text-3xl text-gray-800 mt-4">角色深度解析</h3>
+                    </div>
+                    
+                    <div class="flex space-x-8 border-b border-gray-100">
+                        <button onclick="switchChar('emma')" id="tab-emma" class="pb-3 text-lg font-medium tab-active transition-all">Emma Morley</button>
+                        <button onclick="switchChar('dexter')" id="tab-dexter" class="pb-3 text-lg font-medium tab-inactive transition-all">Dexter Mayhew</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+                    <div class="space-y-8 fade-in">
+                        <div class="bg-[#f8fafc] p-8 md:p-10 rounded-3xl border border-blue-50 shadow-sm" id="char-card-bg">
+                            <div class="flex justify-between items-start mb-8">
+                                <div>
+                                    <h4 id="char-name" class="text-3xl font-bold text-gray-900 serif-font">Emma Morley</h4>
+                                    <p id="char-archetype" class="text-xs text-blue-600 font-bold mt-2 uppercase tracking-widest">理想主義者 / 觀察者</p>
+                                </div>
+                                <div id="char-icon" class="text-5xl opacity-10">📚</div>
+                            </div>
+                            
+                            <div class="space-y-6">
+                                <div>
+                                    <h5 class="text-[10px] font-bold text-gray-400 uppercase mb-2 tracking-widest">核心慾望</h5>
+                                    <p id="char-objective" class="text-gray-700 font-medium">渴望被看見、被理解，並試圖在平庸的生活中尋找文學價值。</p>
+                                </div>
+                                <div>
+                                    <h5 class="text-[10px] font-bold text-gray-400 uppercase mb-2 tracking-widest">致命缺陷</h5>
+                                    <p id="char-flaw" class="text-gray-700">慣性的防衛心與自卑，讓她在面對愛時總是先選擇推開。</p>
+                                </div>
+                                <div>
+                                    <h5 class="text-[10px] font-bold text-gray-400 uppercase mb-2 tracking-widest">角色弧線</h5>
+                                    <p id="char-arc" class="text-gray-500 text-sm leading-relaxed">從迷惘的餐廳服務生，經歷教學與磨練，最終成為自信的作家。她的成長在於學會不再等待，而是活出自我。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-8 flex flex-col justify-center py-6">
+                        <h4 class="font-bold text-gray-800 border-l-4 border-gray-800 pl-4">給演員的指導提案 (Director's Note)</h4>
+                        
+                        <div class="grid grid-cols-1 gap-6">
+                            <div class="bg-white border border-gray-100 p-6 rounded-2xl shadow-sm hover:shadow-md transition">
+                                <h5 class="font-bold text-gray-700 text-xs mb-3 flex items-center">🔍 眼神細節</h5>
+                                <p id="tip-eyes" class="text-sm text-gray-500 leading-relaxed">Emma 是觀察者。引導演員在聽 Dexter 說話時，帶有一種「解讀」與「不捨」的複雜眼神。</p>
+                            </div>
+                            <div class="bg-white border border-gray-100 p-6 rounded-2xl shadow-sm hover:shadow-md transition">
+                                <h5 class="font-bold text-gray-700 text-xs mb-3 flex items-center">🎭 潛台詞 (Subtext)</h5>
+                                <p id="tip-subtext" class="text-sm text-gray-500 leading-relaxed">她的嘲諷台詞背後，幾乎都隱藏著：「我好愛你，但我怕被你看不起。」</p>
+                            </div>
+                            <div class="bg-white border border-gray-100 p-6 rounded-2xl shadow-sm hover:shadow-md transition">
+                                <h5 class="font-bold text-gray-700 text-xs mb-3 flex items-center">⚡ 能量控制</h5>
+                                <p id="tip-energy" class="text-sm text-gray-500 leading-relaxed">早期是縮窄的能量（防衛、肩膀緊繃）；後期是開展的能量（放鬆、自信）。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 情感曲線圖 (Chart) -->
+        <section id="analysis-section" class="py-24 bg-[#fdfbf7]">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="mb-12 text-center">
+                    <span class="text-xs font-bold text-gray-300 uppercase tracking-widest border-b-2 border-gray-200 pb-1">Part 3: 情感與地位消長</span>
+                    <h3 class="serif-font text-3xl text-gray-800 mt-4">20 年權力交叉曲線</h3>
+                    <p class="text-sm text-gray-400 mt-2">理解兩人在不同階段的「地位感」與「穩定度」，決定了排練時的高低位調度。</p>
+                </div>
+
+                <div class="bg-white p-6 md:p-10 rounded-3xl shadow-xl shadow-gray-200/40 border border-gray-50 flex flex-col items-center">
+                    <div class="flex space-x-8 mb-8 text-[11px] font-bold tracking-widest uppercase">
+                        <div class="flex items-center"><span class="w-3 h-3 rounded-full bg-blue-500 mr-2"></span>Emma Morley (心理高位)</div>
+                        <div class="flex items-center"><span class="w-3 h-3 rounded-full bg-yellow-500 mr-2"></span>Dexter Mayhew (心理高位)</div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <canvas id="relationshipChart"></canvas>
+                    </div>
+                    
+                    <div class="mt-10 text-center max-w-2xl">
+                        <p class="text-[11px] text-gray-400 italic bg-gray-50/80 p-5 rounded-xl leading-loose">
+                            <span class="font-bold text-gray-600 block mb-1">導演戰略：</span> 兩人命運呈現一個「X」型。Dexter 初期處於高位，Emma 在低位；中期兩人地位反轉，Emma 成長而 Dexter 墜落。直到 2004 年兩人才達到對等。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <p class="serif-font text-xl mb-4 italic opacity-80">One Day</p>
+            <p class="text-[10px] text-gray-500 uppercase tracking-[0.3em]">導演工作坊專業工具箱 • 繁體中文版</p>
+        </div>
+    </footer>
+
+    <script>
+        // 劇情數據
+        const timelineData = [
+            { year: 1988, location: "愛丁堡, 蘇格蘭", stage: "初識", plot: "畢業之夜。兩人在階梯上道別，決定維持純友誼。這一天是所有情感的基石。", note: "捕捉 Emma 的拘謹與 Dexter 的漫不經心。重點在於那種「想靠近又不敢靠近」的曖昧。" },
+            { year: 1992, location: "希臘度假", stage: "規則", plot: "兩人訂下「不准調情」的規則共同旅遊。Dexter 試圖打破規則，Emma 卻因自卑與恐懼受傷而選擇防守。", note: "場景充滿性張力，但 Emma 必須用「理智」壓制欲望。注意身體距離的拉扯。" },
+            { year: 1994, location: "倫敦", stage: "分歧", plot: "Dexter 成為電視紅人，Emma 還在奮鬥。兩人在高級餐廳用餐，Dexter 的浮誇與自大讓兩人產生劇烈隔閡。", note: "社會階級的鴻溝。Dexter 的動作要快、發散；Emma 的動作要穩、收縮。表現出被忽視的孤單感。" },
+            { year: 1996, location: "義大利餐廳", stage: "決裂", plot: "著名的爭吵戲。Dexter 的傲慢達到頂點，Emma 說出：「我愛你，但我不再喜歡你了。」兩人正式斷絕關係。", note: "這是心碎的決裂而非大聲咆哮。Emma 表現出的是極度失望後的冷靜。Dexter 則處於崩潰邊緣。" },
+            { year: 2000, location: "朋友婚禮", stage: "錯過", plot: "多年重逢，Emma 變美且有成，Dexter 卻陷入低谷且奉子成婚。兩人在屋頂對望，發現時機永遠對不上。", note: "地位正式反轉。Emma 現在是心理上的強者，Dexter 是尋求慰藉的弱者。展現那種時過境遷的惆悵。" },
+            { year: 2004, location: "巴黎", stage: "重逢", plot: "Dexter 離婚後去巴黎找 Emma。這一次，他們終於不再等待，確認了彼此在生命中的唯一地位。", note: "成熟的愛。不再有諷刺與防衛。表演要展現出「終於回到家」的安心感與真誠。" },
+            { year: 2011, location: "回憶", stage: "永恆", plot: "雖然 Emma 因意外離世，但 Dexter 學會帶著愛與回憶活下去。這一天不再只是日子，而是永恆。", note: "悲劇後的昇華。表情要帶有一種釋懷與平靜感。愛已經超越了時間的維度。" }
+        ];
+
+        // 角色數據
+        const characterData = {
+            emma: {
+                name: "Emma Morley", icon: "📚", archetype: "理想主義者 / 成長者", 
+                objective: "渴望被真正理解，並在平庸生活中尋找價值。", flaw: "慣性防衛，用嘲諷掩蓋內心的脆弱。", 
+                arc: "從卑微的服務生進化為自信的作家，體悟到不必為了愛而卑微。",
+                themeColor: "text-blue-600", bgColor: "bg-[#f8fafc]", borderColor: "border-blue-100",
+                tips: { eyes: "觀察者的眼神。聽話時要帶有『解讀』與『不捨』的層次。", subtext: "她的刺人台詞通常意味著：『我好愛你，但我怕被你看不起。』", energy: "前期緊繃、肩膀縮起；後期舒展、優雅。" }
+            },
+            dexter: {
+                name: "Dexter Mayhew", icon: "🌟", archetype: "迷途者 / 墜落者", 
+                objective: "尋找外界關注以填補內心的空虛。", flaw: "自戀且膚淺，誤以為一切幸運都是理所當然。", 
+                arc: "經歷跌落神壇與喪母之痛後，才學會謙卑與真正的承擔責任。",
+                themeColor: "text-yellow-600", bgColor: "bg-[#fffbeb]", borderColor: "border-yellow-100",
+                tips: { eyes: "前期眼神游移，尋求認可；後期眼神專注，只看著 Emma。", subtext: "傲慢背後是極度的不安感。當他最混蛋時，其實是他最無助的時候。", energy: "前期發散、佔據大面積空間；後期沉穩、收縮、肩膀微垂。" }
+            }
+        };
+
+        // UI 切換邏輯
+        const yearSlider = document.getElementById('yearSlider');
+        yearSlider.addEventListener('input', (e) => {
+            const data = timelineData[e.target.value];
+            document.getElementById('displayYear').innerText = data.year;
+            document.getElementById('displayLocation').innerText = data.location;
+            document.getElementById('displayStage').innerText = data.stage;
+            document.getElementById('displayPlot').innerText = data.plot;
+            document.getElementById('displayNote').innerText = data.note;
+            const content = document.getElementById('timelineContent');
+            content.classList.remove('fade-in'); void content.offsetWidth; content.classList.add('fade-in');
+        });
+
+        function switchChar(key) {
+            const d = characterData[key];
+            document.getElementById('char-name').innerText = d.name;
+            document.getElementById('char-archetype').innerText = d.archetype;
+            document.getElementById('char-icon').innerText = d.icon;
+            document.getElementById('char-objective').innerText = d.objective;
+            document.getElementById('char-flaw').innerText = d.flaw;
+            document.getElementById('char-arc').innerText = d.arc;
+            document.getElementById('char-card-bg').className = `p-8 md:p-10 rounded-3xl transition-all duration-300 border ${d.bgColor} ${d.borderColor}`;
+            document.getElementById('char-archetype').className = `text-xs font-bold mt-2 uppercase tracking-widest ${d.themeColor}`;
+            document.getElementById('tip-eyes').innerText = d.tips.eyes;
+            document.getElementById('tip-subtext').innerText = d.tips.subtext;
+            document.getElementById('tip-energy').innerText = d.tips.energy;
+            const emmaTab = document.getElementById('tab-emma'), dexTab = document.getElementById('tab-dexter');
+            if(key==='emma'){ emmaTab.className='pb-3 text-lg font-medium tab-active'; dexTab.className='pb-3 text-lg font-medium tab-inactive'; }
+            else { dexTab.className='pb-3 text-lg font-medium tab-active'; emmaTab.className='pb-3 text-lg font-medium tab-inactive'; }
+        }
+
+        // 初始化圖表
+        window.onload = function() {
+            const ctx = document.getElementById('relationshipChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['1988', '1990', '1992', '1994', '1996', '1998', '2000', '2002', '2004', '2006'],
+                    datasets: [
+                        { label: 'Emma (地位與成長)', data: [20, 30, 45, 40, 50, 65, 80, 85, 95, 100], borderColor: '#3b82f6', tension: 0.4, fill: true, backgroundColor: 'rgba(59, 130, 246, 0.05)' },
+                        { label: 'Dexter (生活滿意度)', data: [95, 85, 80, 95, 45, 30, 25, 40, 65, 75], borderColor: '#eab308', tension: 0.4, fill: true, backgroundColor: 'rgba(234, 179, 8, 0.05)' }
+                    ]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, max: 100, ticks: { display: false } }, x: { grid: { display: false } } } }
+            });
+        };
+    </script>
+</body>
+</html>
